@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zancada — Tienda de running</title>
+<meta name="description" content="Zapatillas y equipacion de running. Envio en 24 h y 30 dias de prueba.">
+
+<!-- ==========================================================================
+     WEB-LABORATORIO · VERSION ROTA
+     Mismo diseno y mismas funciones que /optimizado/, montada como se monta
+     de verdad un proyecto que nadie ha revisado: a base de librerias.
+     Cada comentario indica la leccion del curso donde se explica el defecto.
+     ========================================================================== -->
+
+<!-- DEFECTO 2.4 · SEIS hojas de estilo externas bloqueantes.
+     Cinco vienen de dos CDN distintos: dos conexiones nuevas
+     (DNS + TCP + TLS de la leccion 2.1) solo para maquetar. -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<link rel="stylesheet" href="css/1-base.css">
+<link rel="stylesheet" href="css/2-cabecera.css">
+<link rel="stylesheet" href="css/3-contenido.css">
+<link rel="stylesheet" href="css/4-componentes.css">
+
+<!-- DEFECTO 2.2 y 2.4 · scripts sin defer ni async, y ademas en la cabecera.
+     El navegador PARA de leer el HTML en cada uno de ellos. Y como van
+     detras del CSS, esperan tambien a que las nueve hojas esten procesadas.
+     jQuery + Slick + AOS + moment + lodash son ~250 KB para hacer
+     un carrusel, unas animaciones y formatear una fecha. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"></script>
+
+<!-- DEFECTO 2.3 y 7.6 · el propio codigo bloquea el hilo antes de pintar -->
+<script src="js/analitica.js"></script>
+<script src="js/terceros.js"></script>
+</head>
+<body>
+
+<div class="barra">
+  <div class="env">
+    <div class="marq"><i class="fa-solid fa-truck-fast"></i> Envio gratis a partir de 40 € · Devoluciones en 30 dias</div>
+    <div class="der"><a href="#">Ayuda</a><a href="#">Seguir mi pedido</a><a href="#">ES · EUR</a></div>
+  </div>
+</div>
+
+<header class="cab">
+  <div class="env">
+    <button class="icono-btn hamburguesa" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    <a class="logo" href="#"><img src="img/logo.png" width="36" height="36" alt="">Zancada</a>
+    <nav class="nav">
+      <a href="#destacados" class="on">Novedades</a><a href="#categorias">Hombre</a>
+      <a href="#categorias">Mujer</a><a href="#destacados">Zapatillas</a><a href="#promo">Rebajas</a>
+    </nav>
+    <div class="cab-acc">
+      <label class="buscador"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Buscar zapatillas..." aria-label="Buscar"></label>
+      <button class="icono-btn" aria-label="Mi cuenta"><i class="fa-solid fa-user"></i></button>
+      <button class="icono-btn" id="abrir-carrito" aria-label="Abrir carrito">
+        <i class="fa-solid fa-cart-shopping"></i><span class="contador" id="cont-carrito" hidden>0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="heroe">
+  <img class="heroe-img" src="img/heroe.jpg" width="1600" height="915" alt="Corredora al amanecer" loading="lazy">
+  <div class="heroe-txt"><div class="env"><div class="heroe-caja">
+    <span class="etiqueta">Coleccion asfalto 2026</span>
+    <h1 class="tit">Cada segundo<br>cuenta</h1>
+    <p>Zapatillas y equipacion probadas en carrera, no en un laboratorio. Envio en 24 horas y 30 dias para decidirte.</p>
+    <div class="heroe-acc">
+      <a class="btn" href="#destacados">Ver la coleccion <i class="fa-solid fa-arrow-right"></i></a>
+      <a class="btn claro" href="#categorias">Encontrar mi zapatilla</a>
+    </div>
+  </div></div></div>
+</section>
+
+<section class="confianza"><div class="env">
+      <div class="conf-it"><div class="conf-ic"><i class="fa-solid fa-truck-fast"></i></div>
+        <div><strong>Envio en 24-48 h</strong><span>Gratis a partir de 40 €</span></div></div>
+      <div class="conf-it"><div class="conf-ic"><i class="fa-solid fa-rotate-left"></i></div>
+        <div><strong>30 dias de prueba</strong><span>Devolucion sin preguntas</span></div></div>
+      <div class="conf-it"><div class="conf-ic"><i class="fa-solid fa-shield-halved"></i></div>
+        <div><strong>2 anos de garantia</strong><span>En toda la gama tecnica</span></div></div>
+      <div class="conf-it"><div class="conf-ic"><i class="fa-solid fa-headset"></i></div>
+        <div><strong>Asesoramiento real</strong><span>Corredores, no comerciales</span></div></div>
+</div></section>
+
+<section class="sec" id="categorias"><div class="env">
+  <div class="sec-cab">
+    <div><h2 class="tit">Compra por categoria</h2>
+      <p>Todo lo que necesitas para entrenar, competir y recuperarte.</p></div>
+    <a class="enlace-mas" href="#">Ver todo el catalogo →</a>
+  </div>
+  <div class="cats">
+        <a class="cat" href="#">
+          <img src="img/categoria-1.jpg" width="900" height="1100" alt="Zapatillas" loading="lazy">
+          <div class="cat-txt"><h3 class="tit">Zapatillas</h3><span>48 modelos</span></div>
+        </a>
+        <a class="cat" href="#">
+          <img src="img/categoria-2.jpg" width="900" height="1100" alt="Ropa tecnica" loading="lazy">
+          <div class="cat-txt"><h3 class="tit">Ropa tecnica</h3><span>132 articulos</span></div>
+        </a>
+        <a class="cat" href="#">
+          <img src="img/categoria-3.jpg" width="900" height="1100" alt="Accesorios" loading="lazy">
+          <div class="cat-txt"><h3 class="tit">Accesorios</h3><span>76 articulos</span></div>
+        </a>
+  </div>
+</div></section>
+
+<section class="sec" id="destacados" style="padding-top:0"><div class="env">
+  <div class="sec-cab">
+    <div><h2 class="tit">Lo mas vendido</h2>
+      <p>Lo que mas se lleva esta temporada, con opiniones verificadas de compra.</p></div>
+    <a class="enlace-mas" href="#">Ver los 264 productos →</a>
+  </div>
+  <div class="pestanas">
+    <button class="pestana on" data-filtro="todo">Todo</button>
+    <button class="pestana" data-filtro="hombre">Hombre</button>
+    <button class="pestana" data-filtro="mujer">Mujer</button>
+    <button class="pestana" data-filtro="accesorios">Accesorios</button>
+  </div>
+  <div class="rejilla" id="rejilla">
+        <article class="prod" data-fam="hombre">
+          <div class="prod-img">
+            <img src="img/producto-1.jpg" width="520" height="520" alt="Velocirapt Pro 3" loading="lazy">
+            <span class="insignia oferta">Oferta</span>
+            <button class="favorito" aria-label="Anadir Velocirapt Pro 3 a favoritos"><i class="fa-solid fa-heart"></i></button>
+          </div>
+          <div class="prod-cuerpo">
+            <span class="prod-cat">Zapatilla asfalto</span>
+            <h3>Velocirapt Pro 3</h3>
+            <div class="estrellas"><span class="ests">★★★★⯪</span><span>4.5 · 214 opiniones</span></div>
+            <div class="precios"><span class="precio">139,00 €</span><span class="precio-viejo">179,00 €</span></div>
+            <button class="btn bloque anadir" data-n="Velocirapt Pro 3" data-p="139,00" data-i="1"><i class="fa-solid fa-cart-shopping"></i> Anadir al carrito</button>
+          </div>
+        </article>
+        <article class="prod" data-fam="hombre">
+          <div class="prod-img">
+            <img src="img/producto-2.jpg" width="520" height="520" alt="Aeris Trail GTX" loading="lazy">
+            <span class="insignia nuevo">Nuevo</span>
+            <button class="favorito" aria-label="Anadir Aeris Trail GTX a favoritos"><i class="fa-solid fa-heart"></i></button>
+          </div>
+          <div class="prod-cuerpo">
+            <span class="prod-cat">Zapatilla trail</span>
+            <h3>Aeris Trail GTX</h3>
+            <div class="estrellas"><span class="ests">★★★★★</span><span>5.0 · 89 opiniones</span></div>
+            <div class="precios"><span class="precio">164,00 €</span></div>
+            <button class="btn bloque anadir" data-n="Aeris Trail GTX" data-p="164,00" data-i="2"><i class="fa-solid fa-cart-shopping"></i> Anadir al carrito</button>
+          </div>
+        </article>
+        <article class="prod" data-fam="mujer">
+          <div class="prod-img">
+            <img src="img/producto-3.jpg" width="520" height="520" alt="Camiseta Fluye Tech" loading="lazy">
+            <span class="insignia oferta">Oferta</span>
+            <button class="favorito" aria-label="Anadir Camiseta Fluye Tech a favoritos"><i class="fa-solid fa-heart"></i></button>
+          </div>
+          <div class="prod-cuerpo">
+            <span class="prod-cat">Camiseta tecnica</span>
+            <h3>Camiseta Fluye Tech</h3>
+            <div class="estrellas"><span class="ests">★★★★☆</span><span>4.0 · 341 opiniones</span></div>
+            <div class="precios"><span class="precio">42,90 €</span><span class="precio-viejo">59,00 €</span></div>
+            <button class="btn bloque anadir" data-n="Camiseta Fluye Tech" data-p="42,90" data-i="3"><i class="fa-solid fa-cart-shopping"></i> Anadir al carrito</button>
+          </div>
+        </article>
+        <article class="prod" data-fam="mujer">
+          <div class="prod-img">
+            <img src="img/producto-4.jpg" width="520" height="520" alt="Mallas Kilometro 42" loading="lazy">
+            
+            <button class="favorito" aria-label="Anadir Mallas Kilometro 42 a favoritos"><i class="fa-solid fa-heart"></i></button>
+          </div>
+          <div class="prod-cuerpo">
+            <span class="prod-cat">Mallas de compresion</span>
+            <h3>Mallas Kilometro 42</h3>
+            <div class="estrellas"><span class="ests">★★★★⯪</span><span>4.5 · 127 opiniones</span></div>
+            <div class="precios"><span class="precio">68,00 €</span></div>
+            <button class="btn bloque anadir" data-n="Mallas Kilometro 42" data-p="68,00" data-i="4"><i class="fa-solid fa-cart-shopping"></i> Anadir al carrito</button>
+          </div>
+        </article>
+        <article class="prod" data-fam="hombre">
+          <div class="prod-img">
+            <img src="img/producto-5.jpg" width="520" height="520" alt="Cortavientos Mistral" loading="lazy">
+            <span class="insignia nuevo">Nuevo</span>
+            <button class="favorito" aria-label="Anadir Cortavientos Mistral a favoritos"><i class="fa-solid fa-heart"></i></button>
+          </div>
+          <div class="prod-cuerpo">
+            <span class="prod-cat">Chaqueta ligera</span>
+            <h3>Cortavientos Mistral</h3>
+            <div class="estrellas"><span class="ests">★★★★⯪</span><span>4.5 · 63 opiniones</span></div>
+            <div class="precios"><span class="precio">94,50 €</span></div>
+            <button class="btn bloque anadir" data-n="Cortavientos Mistral" data-p="94,50" data-i="5"><i class="fa-solid fa-cart-shopping"></i> Anadir al carrito</button>
+          </div>
+        </article>
+        <article class="prod" data-fam="accesorios">
+          <div class="prod-img">
+            <img src="img/producto-6.jpg" width="520" height="520" alt="Mochila Hidra 12L" loading="lazy">
+            <span class="insignia oferta">Oferta</span>
+            <button class="favorito" aria-label="Anadir Mochila Hidra 12L a favoritos"><i class="fa-solid fa-heart"></i></button>
+          </div>
+          <div class="prod-cuerpo">
+            <span class="prod-cat">Mochila de hidratacion</span>
+            <h3>Mochila Hidra 12L</h3>
+            <div class="estrellas"><span class="ests">★★★★☆</span><span>4.0 · 188 opiniones</span></div>
+            <div class="precios"><span class="precio">79,00 €</span><span class="precio-viejo">99,00 €</span></div>
+            <button class="btn bloque anadir" data-n="Mochila Hidra 12L" data-p="79,00" data-i="6"><i class="fa-solid fa-cart-shopping"></i> Anadir al carrito</button>
+          </div>
+        </article>
+        <article class="prod" data-fam="accesorios">
+          <div class="prod-img">
+            <img src="img/producto-7.jpg" width="520" height="520" alt="Gorra Solstice" loading="lazy">
+            
+            <button class="favorito" aria-label="Anadir Gorra Solstice a favoritos"><i class="fa-solid fa-heart"></i></button>
+          </div>
+          <div class="prod-cuerpo">
+            <span class="prod-cat">Gorra transpirable</span>
+            <h3>Gorra Solstice</h3>
+            <div class="estrellas"><span class="ests">★★★★☆</span><span>4.0 · 412 opiniones</span></div>
+            <div class="precios"><span class="precio">24,90 €</span></div>
+            <button class="btn bloque anadir" data-n="Gorra Solstice" data-p="24,90" data-i="7"><i class="fa-solid fa-cart-shopping"></i> Anadir al carrito</button>
+          </div>
+        </article>
+        <article class="prod" data-fam="accesorios">
+          <div class="prod-img">
+            <img src="img/producto-8.jpg" width="520" height="520" alt="Calcetin Zancada Pro" loading="lazy">
+            
+            <button class="favorito" aria-label="Anadir Calcetin Zancada Pro a favoritos"><i class="fa-solid fa-heart"></i></button>
+          </div>
+          <div class="prod-cuerpo">
+            <span class="prod-cat">Pack de tres pares</span>
+            <h3>Calcetin Zancada Pro</h3>
+            <div class="estrellas"><span class="ests">★★★★★</span><span>5.0 · 556 opiniones</span></div>
+            <div class="precios"><span class="precio">19,90 €</span></div>
+            <button class="btn bloque anadir" data-n="Calcetin Zancada Pro" data-p="19,90" data-i="8"><i class="fa-solid fa-cart-shopping"></i> Anadir al carrito</button>
+          </div>
+        </article>
+  </div>
+</div></section>
+
+<section class="sec" id="promo" style="padding-top:0"><div class="env">
+  <div class="promo">
+    <img src="img/promo-banner.jpg" width="1600" height="600" alt="" loading="lazy">
+    <div class="promo-txt"><div>
+      <span class="etiqueta">Hasta el domingo</span>
+      <h2 class="tit">Rebajas de mitad de temporada</h2>
+      <p>Hasta un 40 % en modelos seleccionados de asfalto y trail. Sin codigos ni letra pequena.</p>
+      <a class="btn claro" href="#destacados">Ver las ofertas <i class="fa-solid fa-arrow-right"></i></a>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="env">
+  <div class="sec-cab">
+    <div><h2 class="tit">Novedades</h2><p>Lo ultimo que ha entrado en tienda.</p></div>
+  </div>
+  <div class="carr-env">
+    <div class="slick-nov">
+      <div class="novedad"><div class="novedad-caja">
+        <img src="img/novedad-1.jpg" width="1300" height="750" alt="Coleccion asfalto 2026" loading="lazy">
+        <div class="novedad-txt"><h3 class="tit">Coleccion asfalto 2026</h3><span>Placa de carbono y espuma reactiva</span></div>
+      </div></div>
+      <div class="novedad"><div class="novedad-caja">
+        <img src="img/novedad-2.jpg" width="1300" height="750" alt="Trail de invierno" loading="lazy">
+        <div class="novedad-txt"><h3 class="tit">Trail de invierno</h3><span>Impermeables y con agarre extremo</span></div>
+      </div></div>
+      <div class="novedad"><div class="novedad-caja">
+        <img src="img/novedad-3.jpg" width="1300" height="750" alt="Serie Nocturna" loading="lazy">
+        <div class="novedad-txt"><h3 class="tit">Serie Nocturna</h3><span>Reflectantes en 360 grados</span></div>
+      </div></div>
+      <div class="novedad"><div class="novedad-caja">
+        <img src="img/novedad-4.jpg" width="1300" height="750" alt="Basicos de entreno" loading="lazy">
+        <div class="novedad-txt"><h3 class="tit">Basicos de entreno</h3><span>Lo que te pones cada dia</span></div>
+      </div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec opiniones"><div class="env">
+  <div class="sec-cab">
+    <div><h2 class="tit">Lo que dicen quienes corren</h2>
+      <p>4,8 sobre 5 de media en 2.847 opiniones verificadas.</p></div>
+  </div>
+  <div class="ops">
+        <article class="op">
+          <span class="ests">★★★★★</span>
+          <p>«Llegaron en dos dias y son comodisimas desde el primer kilometro. Repetire seguro.»</p>
+          <div class="op-firma"><div class="avatar">MR</div>
+            <div><strong>Marta Ruiz</strong><span>Maraton de Valencia</span></div></div>
+        </article>
+        <article class="op">
+          <span class="ests">★★★★★</span>
+          <p>«Me resolvieron un cambio de talla en menos de 24 horas y sin preguntas raras.»</p>
+          <div class="op-firma"><div class="avatar">JL</div>
+            <div><strong>Javier Lopez</strong><span>Corredor popular</span></div></div>
+        </article>
+        <article class="op">
+          <span class="ests">★★★★☆</span>
+          <p>«Las Aeris aguantan barro y piedra sin despeinarse. Justo lo que buscaba.»</p>
+          <div class="op-firma"><div class="avatar">NC</div>
+            <div><strong>Nuria Cano</strong><span>Trail runner</span></div></div>
+        </article>
+  </div>
+</div></section>
+
+<section class="boletin"><div class="env">
+  <div>
+    <h2 class="tit">Entrena mejor informado</h2>
+    <p>Planes de entrenamiento, analisis de material y acceso anticipado a las rebajas. Un correo cada quince dias.</p>
+  </div>
+  <div>
+    <form class="form-bol" id="form-bol">
+      <input type="email" placeholder="tu@correo.com" required aria-label="Tu correo">
+      <button class="btn" type="submit">Suscribirme</button>
+    </form>
+    <p class="aviso-bol">Puedes darte de baja cuando quieras. No compartimos tu correo con nadie.</p>
+  </div>
+</div></section>
+
+<footer class="pie"><div class="env">
+  <div class="pie-cols">
+    <div>
+      <div class="logo"><img src="img/logo.png" width="36" height="36" alt="">Zancada</div>
+      <p style="max-width:34ch">Tienda de running independiente desde 2011. Somos corredores vendiendo a corredores.</p>
+      <div class="redes" style="margin-top:20px">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg></a><a href="#" aria-label="X"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg></a><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg></a>
+      </div>
+    </div>
+        <div><h4>Comprar</h4><ul><li><a href="#">Zapatillas</a></li><li><a href="#">Ropa tecnica</a></li><li><a href="#">Accesorios</a></li><li><a href="#">Rebajas</a></li><li><a href="#">Tarjeta regalo</a></li></ul></div>        <div><h4>Ayuda</h4><ul><li><a href="#">Envios y plazos</a></li><li><a href="#">Devoluciones</a></li><li><a href="#">Guia de tallas</a></li><li><a href="#">Contacto</a></li><li><a href="#">Preguntas frecuentes</a></li></ul></div>        <div><h4>Zancada</h4><ul><li><a href="#">Quienes somos</a></li><li><a href="#">Nuestras tiendas</a></li><li><a href="#">Trabaja con nosotros</a></li><li><a href="#">Club de corredores</a></li><li><a href="#">Blog</a></li></ul></div>
+  </div>
+  <div class="pie-legal">
+    <span>© 2026 Zancada S.L. · Web de practicas del curso de rendimiento web</span>
+    <span><a href="#">Aviso legal</a> · <a href="#">Privacidad</a> · <a href="#">Cookies</a></span>
+  </div>
+</div></footer>
+
+<div class="velo" id="velo"></div>
+<aside class="cajon" id="cajon" aria-label="Carrito">
+  <div class="cajon-cab">
+    <h3 class="tit" style="font-size:20px">Tu carrito</h3>
+    <button class="icono-btn" id="cerrar-carrito" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="cajon-cuerpo" id="cajon-cuerpo">
+    <p class="cajon-vacio">Todavia no has anadido nada.</p>
+  </div>
+  <div class="cajon-pie">
+    <div class="total"><span>Total</span><span id="total">0,00 €</span></div>
+    <button class="btn bloque">Tramitar pedido <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</aside>
+
+<div class="cookies" id="cookies">
+  <h4>Usamos cookies</h4>
+  <p>Las necesarias para que la tienda funcione y, si nos dejas, unas cuantas para entender que te interesa. Tu decides.</p>
+  <div class="cookies-acc">
+    <button class="btn" data-cookie="todas">Aceptar todas</button>
+    <button class="btn fantasma" data-cookie="necesarias">Solo las necesarias</button>
+  </div>
+</div>
+
+<div class="tostada" id="tostada"></div>
+
+<!-- DEFECTO 2.2 · el resto del JavaScript, tambien sin defer -->
+<script src="js/tienda.js"></script>
+<script src="js/carrusel.js"></script>
+</body>
+</html>

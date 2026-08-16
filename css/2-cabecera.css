@@ -1,0 +1,52 @@
+/* DEFECTO 2.4 · una de CUATRO hojas bloqueantes.
+   El navegador no pinta nada hasta tenerlas las cuatro descargadas
+   y procesadas. Cada una es ademas una peticion independiente. */
+/* ---- barra superior ---- */
+.barra{background:var(--tinta);color:#fff;font-size:13.5px}
+.barra .env{display:flex;align-items:center;justify-content:space-between;height:40px}
+.barra .marq{display:flex;align-items:center;gap:9px}
+.barra .der{display:flex;gap:20px;color:var(--gris-2)}
+
+/* ---- cabecera ---- */
+.cab{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);
+     backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.cab .env{display:flex;align-items:center;gap:28px;height:76px}
+.logo{display:flex;align-items:center;gap:11px;font-family:var(--f-titulo);
+      font-size:23px;font-weight:800;letter-spacing:-.02em}
+.logo img{width:36px;height:36px}
+.nav{display:flex;gap:28px;font-size:15px;font-weight:500;margin-left:8px}
+.nav a{padding:6px 0;border-bottom:2px solid transparent;transition:.16s}
+.nav a:hover,.nav a.on{border-color:var(--marca);color:var(--marca)}
+.cab-acc{margin-left:auto;display:flex;align-items:center;gap:8px}
+.buscador{display:flex;align-items:center;gap:9px;background:var(--arena);
+          border:1px solid var(--linea);border-radius:999px;padding:9px 16px;width:230px}
+.buscador input{border:0;background:none;outline:none;font-size:14.5px;width:100%;color:var(--tinta)}
+.icono-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+           position:relative;transition:background .16s}
+.icono-btn:hover{background:var(--arena)}
+.contador{position:absolute;top:4px;right:2px;background:var(--marca);color:#fff;
+          font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:999px;
+          display:grid;place-items:center;padding:0 5px}
+.hamburguesa{display:none}
+
+/* ---- heroe ---- */
+.heroe{position:relative;background:var(--tinta);color:#fff;overflow:hidden}
+.heroe-img{width:100%;height:min(74vh,620px);object-fit:cover;opacity:.62}
+.heroe-txt{position:absolute;inset:0;display:flex;align-items:center}
+.heroe-txt .env{width:100%}
+.heroe-caja{max-width:600px}
+.etiqueta{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);
+          border:1px solid rgba(255,255,255,.22);padding:7px 15px;border-radius:999px;
+          font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:20px}
+.heroe p{font-size:18px;color:#D8DBE2;margin:18px 0 30px;max-width:46ch}
+.heroe-acc{display:flex;gap:14px;flex-wrap:wrap}
+
+/* ---- franja de confianza ---- */
+.confianza{border-bottom:1px solid var(--linea);background:var(--arena)}
+.confianza .env{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:26px;padding-bottom:26px}
+.conf-it{display:flex;align-items:center;gap:13px}
+.conf-ic{width:42px;height:42px;border-radius:11px;background:#fff;border:1px solid var(--linea);
+         display:grid;place-items:center;color:var(--marca);flex:none}
+.conf-it strong{display:block;font-size:14.5px}
+.conf-it span{font-size:13px;color:var(--gris)}
+
