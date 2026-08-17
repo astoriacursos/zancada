@@ -4,8 +4,13 @@
 /* DEFECTO 2.4 · tres familias tipograficas de Google Fonts,
    declaradas desde CSS (peor todavia: no se descubren hasta
    procesar esta hoja) y SIN font-display. Texto invisible. */
-@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=block");
-:root{--f-titulo:"Archivo Black","Inter",sans-serif;--f-texto:"Inter",sans-serif;--f-deco:"Playfair Display",serif}
+   @font-face{font-family:"Zancada Sans";
+      src:url("../fuentes/zancada-sans-completa.ttf") format("truetype");
+      font-weight:400 800; font-display:swap}
+    
+    :root{--f-titulo:"Zancada Sans",system-ui,sans-serif;
+          --f-texto:"Zancada Sans",system-ui,sans-serif;
+          --f-deco:"Zancada Sans",serif}
 
 /* =========================================================
    ZANCADA · sistema de diseno compartido

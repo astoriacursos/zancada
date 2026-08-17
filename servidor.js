@@ -23,22 +23,22 @@ const PUERTO = 8080;
 /* Leccion 6.2 · el servidor "piensa" antes de responder.
    Representa un WordPress sin cache de pagina.
    Arreglo en clase: bajalo a 80. Eso es poner cache de pagina. */
-const RETARDO_HTML = 900;
+const RETARDO_HTML = 80;
 
 /* Leccion 6.2 · hosting mediocre sirviendo archivos estaticos.
    Arreglo en clase: bajalo a 15. Eso es un hosting decente o una CDN. */
-const RETARDO_ESTATICO = 90;
+const RETARDO_ESTATICO = 15;
 
 /* Leccion 6.2 · una redireccion tambien cuesta. No es gratis. */
 const RETARDO_REDIRECCION = 300;
 
 /* Leccion 6.2 · false encadena /inicio -> /home -> /index.html (2 saltos).
    Arreglo en clase: ponlo en true. Cada entrada apunta ya al destino final. */
-const CADENA_PLANA = false;
+const CADENA_PLANA = true;
 
 /* Leccion 6.2 · false manda Cache-Control: no-store en todo.
    Arreglo en clase: ponlo en true. La segunda visita deja de costar igual. */
-const CACHE_LARGA = false;
+const CACHE_LARGA = true;
 
 /* -------------------------------------------------------------- */
 
