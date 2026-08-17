@@ -38,7 +38,7 @@ $(function(){
   $('#rejilla').on('click', '.anadir', function(){
     /* DEFECTO 7.1 · el manejador hace 380 ms de trabajo sincrono
        ANTES de responder. Esto es INP malo de manual: tocas y dudas. */
-    var fin = performance.now() + 380, x = 0;
+    var fin = performance.now() + 700, x = 0;
     while (performance.now() < fin) { x += Math.sqrt(Math.random()); }
 
     var $b = $(this), n = $b.data('n'), p = String($b.data('p')), i = $b.data('i');
